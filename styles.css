@@ -119,13 +119,14 @@ legend { padding: 0; font-weight: 800; }
 .no-script p + p, .no-script h3 + p { margin-top: .65rem; }
 
 .framework-map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding: .35rem .45rem .5rem; }
-.lens { border: 1px solid var(--ink); border-radius: var(--radius); box-shadow: .14rem .18rem 0 var(--ink); padding: clamp(1rem, 2vw, 1.35rem); }
+.lens, .diagram img { border: 1px solid var(--ink); border-radius: var(--radius); box-shadow: .14rem .18rem 0 var(--ink); }
+.lens { padding: clamp(1rem, 2vw, 1.35rem); }
 .lens-condition { background: var(--blue); transform: rotate(-1deg); }
 .lens-challenge { background: var(--pink); transform: rotate(1deg); }
 .lens-resource { background: var(--yellow); transform: rotate(-1deg); }
 .lens h3 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin-block: .35rem .7rem; }
 .diagram { grid-column: 1 / -1; width: min(100%, 36rem); justify-self: center; }
-.diagram img { width: 100%; border: 1px solid var(--line); border-radius: .75rem; background: white; }
+.diagram img { width: 100%; background: white; }
 .diagram figcaption { color: var(--muted); margin-top: .75rem; text-align: center; }
 .framework-arrow { display: none; }
 .framework-arrow path { fill: none; stroke: var(--purple); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
