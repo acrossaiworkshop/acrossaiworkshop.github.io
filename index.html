@@ -1,100 +1,261 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AcrossAI is a CHI 2027 workshop exploring AI-mediated communication across differences in opinions, knowledge, culture, abilities, and power.">
-  <title>AcrossAI | CHI Workshop 2027</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23244878'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-size='25' fill='white'%3EA%3C/text%3E%3C/svg%3E">
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: clamp(2rem, 7vw, 5rem) 1.5rem;
-      background: #f7f9fc;
-      color: #172b45;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
-    }
-    main { width: 100%; max-width: 48rem; margin: 0 auto; }
-    .workshop {
-      margin: 0 0 1rem;
-      color: #244878;
-      font-size: 1rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.2; }
-    h1 span { display: block; margin-top: 0.6rem; font-size: 0.65em; font-weight: 500; }
-    .placeholder {
-      margin: 2rem 0 0;
-      padding-top: 1.5rem;
-      border-top: 1px solid #cbd5e1;
-      color: #4b5b70;
-      font-size: 1.0625rem;
-    }
-    section { margin-top: 2.5rem; }
-    h2 { margin: 0 0 0.75rem; font-size: 1.4rem; }
-    p { margin: 0 0 1rem; }
-    .question { font-size: 1.2rem; font-weight: 500; }
-    dl { margin: 0; }
-    dt { margin-top: 1rem; font-weight: 650; }
-    dd { margin: 0.25rem 0 0; }
-    .condition { color: #0072b2; }
-    .challenge { color: #a34300; }
-    .resource { color: #007b5b; }
-    .organizers { list-style: none; padding: 0; margin: 0; }
-    .organizers li { margin-bottom: 0.8rem; }
-    .organizers span { display: block; color: #4b5b70; font-size: 0.9375rem; }
-  </style>
+  <meta name="description" content="AcrossAI is a CHI 2027 workshop on AI-mediated communication across differences. Try the conversation lab, explore the program, and learn how to participate.">
+  <meta name="theme-color" content="#f7f3ff">
+  <title>AcrossAI · CHI 2027 Workshop</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23291d49'/%3E%3Cpath d='M10 27 18 12h4l8 15h-5l-2-4h-6l-2 4zm8-7h4l-2-4z' fill='%23ffe68a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="lab-votes.js" defer></script>
+  <script src="lab.js" defer></script>
 </head>
 <body>
-  <main>
-    <p class="workshop">CHI Workshop 2027</p>
-    <h1>AcrossAI:<span>AI-Mediated Communication Across Differences</span></h1>
-    <p class="placeholder">Placeholder website. More details, including participation information and workshop dates, will be added later.</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✳</span><span class="wordmark">Across<span class="wordmark-ai">AI</span></span></a>
+      <nav aria-label="Workshop sections">
+        <a href="#lab">Conversation lab</a>
+        <a href="#about">About</a>
+        <a href="#program">Program</a>
+        <a href="#participate">Participate</a>
+        <a href="#organizers">Organizers</a>
+      </nav>
+    </div>
+  </header>
 
-    <section aria-labelledby="about-heading">
-      <h2 id="about-heading">About the workshop</h2>
-      <p class="question">What happens when AI mediates communication between people who differ in consequential ways?</p>
-      <p>People communicate across differences in opinions, knowledge, culture, abilities, roles, power, communication practices, and access to technology. AcrossAI treats these differences as central to the communication process: they shape what is said, how it is understood, and whose perspective prevails.</p>
-      <p>The workshop aims to bring together researchers from HCI, CSCW, communication, social science, and NLP to explore how AI shapes these interactions and develop a shared research agenda.</p>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow"><a href="https://chi2027.acm.org/">CHI 2027</a> workshop <span aria-hidden="true">·</span> Pittsburgh, PA</p>
+        <h1 class="wordmark" id="title">Across<span class="wordmark-ai">AI</span></h1>
+        <p class="hero-subtitle">AI-mediated communication<br class="desktop-break"> across differences</p>
+        <p class="hero-intro">People bring different experiences, needs, and power to a conversation. What changes when AI steps in?</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#lab">Try the conversation lab</a>
+          <a class="button secondary" href="#participate">How to participate</a>
+        </div>
+      </div>
+
+      <a class="hero-art" id="featured-example" href="#lab" data-scenario="meeting">
+        <div class="art-inner">
+          <span class="art-label">“Everyone agreed.” Or did they?</span>
+          <div class="art-utterance">
+            <span class="art-avatar"><img src="meeting-avatar-director.png" alt=""></span>
+            <span class="art-bubble first"><small>Lab director</small>“Can we do the demo Friday?”</span>
+          </div>
+          <div class="art-utterance reply">
+            <span class="art-avatar"><img src="meeting-avatar-researcher.png" alt=""></span>
+            <span class="art-bubble second"><small>Junior researcher</small>“I can try.”</span>
+          </div>
+          <span class="art-bubble third"><small>AI meeting notes</small>“The team agreed to Friday.”</span>
+          <span class="art-prompt">Did the AI get it right?</span>
+        </div>
+      </a>
     </section>
 
-    <section aria-labelledby="perspectives-heading">
-      <h2 id="perspectives-heading">Three perspectives on difference</h2>
-      <dl>
-        <dt class="condition">Difference as a condition</dt>
-        <dd>Differences shape the communication problem itself. Language differences may make translation central; expertise differences may call for collaborative sensemaking.</dd>
-        <dt class="challenge">Difference as a challenge</dt>
-        <dd>Communication can lead to misunderstanding, conflict, stereotyping, or unequal influence. How does AI change these consequences?</dd>
-        <dt class="resource">Difference as a potential resource</dt>
-        <dd>Different perspectives can support learning, creativity, cooperation, and collective problem solving. When can AI help people benefit from them?</dd>
-      </dl>
+    <section class="lab-section" id="lab" aria-labelledby="lab-title">
+      <div class="wrap section-pad">
+        <div class="lab-heading">
+          <div>
+            <p class="eyebrow">Interactive examples</p>
+            <h2 id="lab-title">The conversation lab</h2>
+          </div>
+          <p>Pick a fictional exchange, then change how AI steps in. See what each response makes easier and what it might miss.</p>
+        </div>
+
+        <div class="lab" id="lab-interactive" hidden>
+          <fieldset class="scenario-picker">
+            <legend>Choose a scenario</legend>
+            <div class="scenario-options">
+              <label><input type="radio" name="scenario" value="meeting" checked><span>Meeting notes</span></label>
+              <label><input type="radio" name="scenario" value="power"><span>Power &amp; roles</span></label>
+              <label><input type="radio" name="scenario" value="culture"><span>Language &amp; culture</span></label>
+              <label><input type="radio" name="scenario" value="expertise"><span>Expertise</span></label>
+              <label><input type="radio" name="scenario" value="opinions"><span>Disagreement</span></label>
+            </div>
+          </fieldset>
+          <div class="lab-grid">
+            <article class="exchange" aria-labelledby="scenario-title">
+              <h3 id="scenario-title"></h3>
+              <p id="scenario-context"></p>
+              <ul class="messages" id="messages"></ul>
+            </article>
+            <div class="response">
+              <fieldset class="approach-picker">
+                <legend>How should AI step in?</legend>
+                <div class="approach-options">
+                  <label><input type="radio" name="approach" value="original" checked><span>Leave as is</span></label>
+                  <label><input type="radio" name="approach" value="first"><span id="approach-first"></span></label>
+                  <label><input type="radio" name="approach" value="second"><span id="approach-second"></span></label>
+                </div>
+              </fieldset>
+              <div class="response-content" id="response-content" aria-live="polite" aria-atomic="true">
+                <h3 id="response-title"></h3>
+                <p class="response-quote" id="response-quote"></p>
+                <p class="tradeoff" id="response-tradeoff"></p>
+                <p class="reflection"><strong>Discuss</strong> <span id="reflection"></span></p>
+              </div>
+              <section class="lab-vote" data-votes-endpoint="" aria-labelledby="lab-vote-title" hidden>
+                <h3 id="lab-vote-title">What would you choose?</h3>
+                <p>Select an approach above, then vote. You can change your vote from this browser.</p>
+                <button class="button primary" type="button">Vote for this approach</button>
+                <p class="vote-status" role="status"></p>
+                <div class="vote-results" hidden>
+                  <h4>Community votes <span class="vote-total"></span></h4>
+                  <ul></ul>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+        <noscript>
+          <div class="lab no-script">
+            <h3>“Everyone agreed.” Or did they?</h3>
+            <p>A lab director proposes Friday for a demo. A junior researcher says, “I can try.” The AI meeting notes say, “The team agreed to Friday.”</p>
+            <p><strong>AI could mark the date as tentative.</strong> “Friday was proposed for the demo. Availability is still unconfirmed.”</p>
+            <p><strong>AI could prompt a follow-up.</strong> “Friday was proposed. Check availability privately before confirming the date.”</p>
+            <p><strong>Discuss</strong> Did everyone agree, or did the AI get it wrong?</p>
+          </div>
+        </noscript>
+        <p class="lab-note">Illustrative scenarios and sample responses prepared for the workshop.</p>
+      </div>
     </section>
 
-    <section aria-labelledby="goals-heading">
-      <h2 id="goals-heading">Workshop goals</h2>
-      <p>Through cross-study discussions and collaborative synthesis, participants will examine design tensions, identify ways to evaluate individual, relational, and collective outcomes, and explore what generalizes across communication settings.</p>
-      <p>Planned outcomes include a white paper and an open evidence repository mapping the emerging AcrossAI research landscape and priorities for future work.</p>
+    <section class="wrap section-pad" id="about" aria-labelledby="about-title">
+      <div class="section-intro">
+        <div>
+          <p class="eyebrow">About the workshop</p>
+          <h2 id="about-title">What difference<br class="desktop-break"> does difference make?</h2>
+        </div>
+        <p>AI can translate, rewrite, summarize, or suggest what to say next. <span class="wordmark">Across<span class="wordmark-ai">AI</span></span> asks how those choices shape communication when people differ in language, culture, expertise, opinions, abilities, roles, power, or access to AI.</p>
+      </div>
+      <div class="framework-map">
+        <figure class="diagram">
+          <img src="acrossai_concept_updated.png" width="3250" height="1300" loading="lazy" alt="Two diagrams compare AI support focused on individual personalization with AI support designed around differences and asymmetries between the people communicating.">
+          <figcaption><strong>The <span class="wordmark">Across<span class="wordmark-ai">AI</span></span> framework</strong> starts with the relationship between communicators and asks how their differences shape the interaction.</figcaption>
+        </figure>
+        <svg class="framework-arrow arrow-condition" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M59 45C40 46 36 22 7 22m11-9-11 9 12 7"/>
+        </svg>
+        <article class="lens lens-condition">
+          <p class="eyebrow">Difference as a</p>
+          <h3>Condition</h3>
+          <p>Differences shape what a conversation needs. A language gap may call for translation. An expertise gap may call for a shared explanation.</p>
+        </article>
+        <svg class="framework-arrow arrow-challenge" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M5 20c19-1 23 23 52 23m-11 9 11-9-12-7"/>
+        </svg>
+        <article class="lens lens-challenge">
+          <p class="eyebrow">Difference as a</p>
+          <h3>Challenge</h3>
+          <p>A polished rewrite can flatten someone’s voice. A tidy summary can make the most powerful person’s view sound like consensus.</p>
+        </article>
+        <svg class="framework-arrow arrow-resource" viewBox="0 0 56 54" aria-hidden="true">
+          <path d="M32 5c-17 12-15 26-6 43m-12-8 12 8 4-13"/>
+        </svg>
+        <article class="lens lens-resource">
+          <p class="eyebrow">Difference as a</p>
+          <h3>Potential resource</h3>
+          <p>Conflicting views can surface information a group was missing. AI could help people find common ground and keep remaining disagreements visible.</p>
+        </article>
+      </div>
     </section>
 
-    <section aria-labelledby="organizers-heading">
-      <h2 id="organizers-heading">Organizers</h2>
-      <ul class="organizers">
-        <li>Faria Huq<span>Carnegie Mellon University</span></li>
-        <li>Akhila Yerukola<span>Carnegie Mellon University</span></li>
-        <li>Shintaro Sakai<span>Indiana University Bloomington</span></li>
-        <li>Yu (Hope) Hou<span>University of Maryland, College Park</span></li>
-        <li>Mirjam Nowotny<span>Bauhaus University Weimar</span></li>
-        <li>Maurice Jakesch<span>Bauhaus University Weimar</span></li>
-        <li>Hal Daumé III<span>University of Maryland, College Park</span></li>
-        <li>Katharina Reinecke<span>University of Washington</span></li>
-        <li>Hirokazu Shirado<span>Carnegie Mellon University</span></li>
-      </ul>
+    <section class="program-section" id="program" aria-labelledby="program-title">
+      <div class="wrap section-pad">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow">Proposed program</p>
+            <h2 id="program-title">What we’ll do together</h2>
+          </div>
+          <p>Two 90-minute sessions, planned in person for approximately 30–40 participants. Workshop date, time, and room are to be announced.</p>
+        </div>
+        <div class="program-grid">
+          <article class="session">
+            <p class="eyebrow">Session 1</p>
+            <h3>Find the patterns across studies</h3>
+            <ol>
+              <li><span class="duration">10 min</span><div><strong>Welcome and framing</strong><p>Start with the three ways difference can shape a conversation.</p></div></li>
+              <li><span class="duration">15 min</span><div><strong>Map the research</strong><p>See where different fields are already asking similar questions.</p></div></li>
+              <li><span class="duration">40 min</span><div><strong>Compare cases in small groups</strong><p>Find shared mechanisms, design tensions, and counterexamples.</p></div></li>
+              <li><span class="duration">25 min</span><div><strong>Connect the findings</strong><p>Bring the groups’ insights back into the shared research map.</p></div></li>
+            </ol>
+          </article>
+          <article class="session">
+            <p class="eyebrow">Session 2</p>
+            <h3>Test the patterns and set priorities</h3>
+            <ol>
+              <li><span class="duration">25 min</span><div><strong>Stress-test the designs</strong><p>Change who has power, who is vulnerable, or who can access AI.</p></div></li>
+              <li><span class="duration">25 min</span><div><strong>Decide what to measure</strong><p>Compare outcomes for individuals, relationships, groups, and institutions.</p></div></li>
+              <li><span class="duration">20 min</span><div><strong>Draft the synthesis</strong><p>Capture design tensions, measurement gaps, and where findings hold.</p></div></li>
+              <li><span class="duration">20 min</span><div><strong>Set the research agenda</strong><p>Choose the open questions that need comparative, longitudinal, or multilevel studies.</p></div></li>
+            </ol>
+          </article>
+        </div>
+        <div class="outcomes">
+          <p><strong>Before the workshop</strong> Participants will get a draft research map drawn from submissions and related work. Bring a gap, a counterexample, or a connection you’d like the group to explore.</p>
+          <p><strong>After CHI</strong> We plan to turn the workshop synthesis into a white paper and an open evidence repository. Participants will be invited to give feedback and contribute.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section-pad" id="participate" aria-labelledby="participate-title">
+      <div class="participate">
+        <div>
+          <p class="eyebrow">Call for participation</p>
+          <h2 id="participate-title">Bring a case worth comparing.</h2>
+          <p class="participate-status">The call for papers will be released in early 2027.</p>
+          <p>We welcome work from HCI, CSCW, communication, social science, NLP, and related fields. We’re interested in position papers, empirical or design studies, methodological reflections, and research agendas, including published and ongoing work.</p>
+          <h3 class="themes-title">Workshop themes</h3>
+          <ul class="themes">
+            <li><strong>Difference as a condition.</strong> How language, culture, expertise, or access to AI shapes what a conversation needs.</li>
+            <li><strong>Difference as a challenge.</strong> How AI can affect misunderstandings, stereotyping, conflict, or whose voice carries weight.</li>
+            <li><strong>Difference as a potential resource.</strong> When AI can help people learn from disagreement, combine different kinds of knowledge, or solve problems together.</li>
+          </ul>
+        </div>
+        <div class="submission">
+          <h3>What to put in your 2–4 pages</h3>
+          <ul>
+            <li>Who’s communicating, where, and what difference or asymmetry matters?</li>
+            <li>How does AI mediate the exchange, and what communication process does it change?</li>
+            <li>What outcomes matter, for whom, and at what level?</li>
+            <li>What’s the main implication, and what question is still open?</li>
+          </ul>
+          <p>Plan for at least one author to attend in person if your submission is accepted.</p>
+        </div>
+      </div>
+      <div class="access">
+        <h3>Accessibility and workshop materials</h3>
+        <p>Collaborative activities will support text-based participation. We plan to make activity materials and the written synthesis available online and share accepted papers with authors’ permission.</p>
+      </div>
+    </section>
+
+    <section class="organizer-section" id="organizers" aria-labelledby="organizers-title">
+      <div class="wrap section-pad">
+        <h2 id="organizers-title">Organizers</h2>
+        <ul class="organizers">
+          <li><strong>Faria Huq</strong><span>Carnegie Mellon University</span></li>
+          <li><strong>Akhila Yerukola</strong><span>Carnegie Mellon University</span></li>
+          <li><strong>Shintaro Sakai</strong><span>Indiana University Bloomington</span></li>
+          <li><strong>Yu (Hope) Hou</strong><span>University of Maryland, College Park</span></li>
+          <li><strong>Mirjam Nowotny</strong><span>Bauhaus University Weimar</span></li>
+          <li><strong>Maurice Jakesch</strong><span>Bauhaus University Weimar</span></li>
+          <li><strong>Hal Daumé III</strong><span>University of Maryland, College Park</span></li>
+          <li><strong>Katharina Reinecke</strong><span>University of Washington</span></li>
+          <li><strong>Hirokazu Shirado</strong><span>Carnegie Mellon University</span></li>
+        </ul>
+      </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✳</span><span class="wordmark">Across<span class="wordmark-ai">AI</span></span></a>
+      <a href="https://chi2027.acm.org/">ACM CHI 2027 · Pittsburgh</a>
+    </div>
+  </footer>
 </body>
 </html>
