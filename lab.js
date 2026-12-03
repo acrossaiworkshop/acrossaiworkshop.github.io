@@ -211,9 +211,10 @@ function showScenario() {
 
 scenarioPicker.addEventListener("change", showScenario);
 approachPicker.addEventListener("change", showResponse);
-const featuredExample = document.querySelector("#featured-example");
-featuredExample.addEventListener("click", () => {
-  scenarioPicker.querySelector(`[value="${featuredExample.dataset.scenario}"]`).checked = true;
+document.querySelector("#featured-example").addEventListener("click", () => {
+  const meetingScenario = scenarioPicker.querySelector('[value="meeting"]');
+  if (meetingScenario.checked) return;
+  meetingScenario.checked = true;
   showScenario();
 });
 showScenario();
